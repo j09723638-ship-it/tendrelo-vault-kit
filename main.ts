@@ -79,7 +79,7 @@ async function main(): Promise<void> {
   keys[2] = String(sealed.sealed.wif);
 
   // Tier 3: the hidden _sealed column of the custodian row.
-  const found = await send('POST', '/v1/query', '{"q":"find accounts where plan=\\"custody\\" show plan,_sealed"}');
+  const found = await send('POST', '/v1/query', '{"q":"find accounts where plan=\\"custody\\"show plan,_sealed"}');
   const row = Array.isArray(found.rows) && found.rows.length > 0 ? found.rows[0] : null;
   if (row === null) throw new Error('the query matched no row');
   keys[3] = String(row._sealed);
